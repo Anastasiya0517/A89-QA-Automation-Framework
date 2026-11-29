@@ -21,8 +21,7 @@ public class BaseTest {
         WebDriverManager.chromedriver().setup();
     }
 
-
-      @BeforeMethod
+    @BeforeMethod
 public void LaunchBrowser(){
     ChromeOptions options = new ChromeOptions();
     options.addArguments("--remote-allow-origins=*");
@@ -32,12 +31,7 @@ public void LaunchBrowser(){
     driver.manage().window().maximize();
 }
 
-@AfterMethod
-    public void closeBrowser(){
-        driver.quit();
-}
 
-    @Test
 
 public void navigateToLogInPage() {
         driver.get(url);
@@ -58,5 +52,40 @@ public void navigateToLogInPage() {
     public void clickLogIn() {
         WebElement logInButton = driver.findElement(By.cssSelector("[type='submit']"));
         logInButton.click();
+    }
+    public void searchField(String name) {
+        WebElement searchField = driver.findElement(By.cssSelector("[type='search']"));
+        searchField.clear();
+        searchField.sendKeys(name);
+    }
+    public void viewAllButton() {
+        WebElement viewAllButton = driver.findElement(By.xpath("//button[@data-test='view-all-songs-btn']"));
+        viewAllButton.click();
+    }
+    public void selectFirstSong() {
+        WebElement selectFirstSong = driver.findElement(By.xpath("//section[@id='songResultsWrapper']//tr[@class='song-item'][1]"));
+        selectFirstSong.click();
+    }
+    public void addToButton() {
+        WebElement addToButton = driver.findElement(By.xpath("//section[@id='songResultsWrapper']//button[@title='Add selected songs to…']"));
+        addToButton.click();
+
+}
+    public void chooseThePlaylist() {
+        WebElement chooseThePlaylist = driver.findElement(By.xpath("//section[@id='songResultsWrapper']//li[contains(text(), 'homework-17')]"));
+        chooseThePlaylist.click();
+
+}
+
+
+     public String getAddToPlaylistSuccessMsg() {
+        WebElement notification = driver.findElement(By.cssSelector("div.success.show"));
+        return notification.getText();
+}
+
+
+    @AfterMethod
+    public void closeBrowser(){
+        driver.quit();
     }
 }
