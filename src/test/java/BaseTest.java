@@ -7,12 +7,13 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeSuite;
+import org.testng.annotations.Parameters;
 
 import java.time.Duration;
 
 public class BaseTest {
 public WebDriver driver=null;
-public String url="https://qa.koel.app/";
+public String url;
 
 
     @BeforeSuite
@@ -20,12 +21,15 @@ public String url="https://qa.koel.app/";
         WebDriverManager.chromedriver().setup();
     }
     @BeforeMethod
-    public void launchBrowser(){
+    @Parameters({"BaseUrl"})
+    public void launchBrowser(String BaseURL){
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--remote-allow-origins=*");
         driver=new ChromeDriver(options);
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         driver.manage().window().maximize();
+        url=BaseURL;
+        navigateToPage();
     }
 
 
@@ -77,6 +81,19 @@ public String getAddToPlaylistSuccessMsg(){
         WebElement notification=driver.findElement(By.cssSelector("div.success.show"));
         return notification.getText();
 }
+    public void findPlayList() {
+        WebElement clickPlayList = driver.findElement(By.xpath("//section[@id='playlists']//a[contains(text(), 'Homework-19')]"));
+        clickPlayList.click();
+    }
+    public void clickDeleteButton() {
+        WebElement deleteButton = driver.findElement((By.cssSelector("[title='Delete this playlist']")));
+        deleteButton.click();
+    }
+    public String getDeletedPlaylistMessage(){
+        WebElement notification = driver.findElement(By.cssSelector("div.success.show"));
+        return notification.getText();
+    }
+
     @AfterMethod
     public void closeBrowser(){
         driver.quit();
